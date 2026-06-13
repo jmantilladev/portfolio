@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jorge M. — AI Specialist</title>
+<meta name="description" content="Jorge M. — AI Specialist. I build production AI products solo. 6 built in months, 3 live in production right now." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --bg:        #ffffff;
+    --surface:   rgba(15,15,25,0.025);
+    --surface-2: rgba(15,15,25,0.045);
+    --border:    rgba(15,15,25,0.10);
+    --border-hi: rgba(15,15,25,0.20);
+    --text:      #0c0c11;
+    --muted:     #52525b;
+    --faint:     #8a8a93;
+    --violet:    #6d4ef0;   /* contrast-safe violet for text */
+    --teal:      #0e9488;   /* contrast-safe teal for text */
+    --violet-bright: #8b7cf6;
+    --teal-bright:   #2dd4bf;
+    /* deeper gradient — reads on white, same aurora family */
+    --accent-grad: linear-gradient(100deg, #6d4ef0 0%, #0ea5a0 100%);
+    /* brighter gradient for decorative bars/glows */
+    --accent-grad-bright: linear-gradient(100deg, #8b7cf6 0%, #2dd4bf 100%);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* ---------- Ambient background ---------- */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .bg-layer::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(60% 50% at 16% -2%, rgba(139,124,246,0.20) 0%, transparent 58%),
+      radial-gradient(48% 42% at 92% 6%, rgba(45,212,191,0.16) 0%, transparent 55%),
+      radial-gradient(70% 55% at 50% 102%, rgba(139,124,246,0.08) 0%, transparent 70%);
+  }
+  /* grain */
+  .bg-layer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 28px;
+  }
+  .topbar .mark {
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .topbar .dot {
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 4px rgba(110,231,212,0.14);
+  }
+  .topbar .status {
+    font-size: 13px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .topbar .status b { color: var(--text); font-weight: 600; }
+
+  /* ---------- Accent line ---------- */
+  .accent-line {
+    height: 3px;
+    width: 100%;
+    background: var(--accent-grad-bright);
+    opacity: 1;
+    border-radius: 3px;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: 78px 0 64px; }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    padding: 7px 14px;
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: var(--surface);
+    margin-bottom: 30px;
+  }
+  .eyebrow .pulse {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 0 0 rgba(110,231,212,0.5);
+    animation: pulse 2.4s var(--ease) infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(110,231,212,0.45); }
+    70%  { box-shadow: 0 0 0 7px rgba(110,231,212,0); }
+    100% { box-shadow: 0 0 0 0 rgba(110,231,212,0); }
+  }
+
+  h1 {
+    font-size: clamp(44px, 8vw, 84px);
+    line-height: 0.98;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin-bottom: 22px;
+  }
+  h1 .grad {
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .subtitle {
+    font-size: clamp(19px, 2.6vw, 25px);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 22px;
+  }
+
+  .bio {
+    font-size: clamp(15.5px, 1.9vw, 18px);
+    color: var(--muted);
+    max-width: 620px;
+    margin-bottom: 38px;
+  }
+  .bio b { color: var(--text); font-weight: 600; }
+
+  .hero-cta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: center;
+  }
+
+  /* ---------- Buttons ---------- */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    padding: 13px 22px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease),
+                background 0.4s var(--ease), border-color 0.4s var(--ease);
+  }
+  .btn-primary {
+    color: #ffffff;
+    background: #0c0c11;
+    box-shadow: 0 10px 30px -10px rgba(109,78,240,0.55);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 42px -10px rgba(109,78,240,0.75);
+  }
+  .btn-ghost {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--border);
+  }
+  .btn-ghost:hover {
+    transform: translateY(-2px);
+    background: var(--surface-2);
+    border-color: var(--border-hi);
+  }
+  .btn:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Value props ---------- */
+  .props {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin: 8px 0 8px;
+  }
+  .prop {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 20px 18px;
+    transition: transform 0.5s var(--ease), border-color 0.4s var(--ease), background 0.4s var(--ease);
+  }
+  .prop:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-hi);
+    background: var(--surface-2);
+  }
+  .prop .ic { font-size: 19px; margin-bottom: 12px; display: block; }
+  .prop h3 {
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 5px;
+  }
+  .prop p { font-size: 13.5px; color: var(--muted); line-height: 1.5; }
+
+  /* ---------- Stat strip ---------- */
+  .stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 56px 0 0;
+  }
+  .stat {
+    flex: 1;
+    min-width: 160px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 16px;
+    padding: 26px 24px;
+  }
+  .stat .num {
+    font-size: clamp(34px, 5vw, 46px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    background: var(--accent-grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat .lbl {
+    margin-top: 9px;
+    font-size: 14px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  /* ---------- Section heading ---------- */
+  .section { padding: 86px 0 0; }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 34px;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+  }
+  .section-head .tag {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--faint);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  /* ---------- Project cards ---------- */
+  .cards { display: flex; flex-direction: column; gap: 20px; }
+
+  .card {
+    position: relative;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-radius: 20px;
+    padding: 32px;
+    overflow: hidden;
+    transition: transform 0.55s var(--ease), border-color 0.45s var(--ease),
+                background 0.45s var(--ease), box-shadow 0.55s var(--ease);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    padding: 1px;
+    background: linear-gradient(120deg, rgba(139,124,246,0.5), rgba(110,231,212,0.35));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.45s var(--ease);
+    pointer-events: none;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    background: var(--surface-2);
+    box-shadow: 0 26px 60px -28px rgba(139,124,246,0.45);
+  }
+  .card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .card-id {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .card-glyph {
+    width: 46px; height: 46px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .card-title h3 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .card-title .kind {
+    font-size: 13px;
+    color: var(--faint);
+    font-weight: 500;
+  }
+  .live-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--teal);
+    padding: 6px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(14,148,136,0.30);
+    background: rgba(14,148,136,0.08);
+    white-space: nowrap;
+  }
+  .live-pill .ld {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px 1px rgba(14,148,136,0.55);
+  }
+
+  .card-rows {
+    display: grid;
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .row { display: flex; gap: 14px; align-items: baseline; }
+  .row .k {
+    flex-shrink: 0;
+    width: 84px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--faint);
+    padding-top: 1px;
+  }
+  .row .v {
+    font-size: 15.5px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .row.impact .v { color: #5b3fd6; font-weight: 600; }
+
+  .card-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 22px;
+    border-top: 1px solid var(--border);
+  }
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    padding: 5px 11px;
+    border-radius: 8px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+  }
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #ffffff;
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    padding: 11px 18px;
+    border-radius: 11px;
+    background: linear-gradient(100deg, #6d4ef0 0%, #0c7068 100%);
+    white-space: nowrap;
+    box-shadow: 0 10px 26px -12px rgba(109,78,240,0.75);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease), filter 0.4s var(--ease);
+  }
+  .card-link:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+    box-shadow: 0 14px 32px -10px rgba(139,124,246,0.9);
+  }
+  .card-link:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .card-link .arrow { transition: transform 0.45s var(--ease); }
+  .card-link:hover .arrow { transform: translate(3px, -3px); }
+
+  /* ---------- Demo badge + pill group ---------- */
+  .pill-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+  .demo-badge {
+    display: inline-flex;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.07em;
+    color: var(--violet);
+    padding: 6px 10px;
+    border-radius: 100px;
+    border: 1px solid rgba(109,78,240,0.32);
+    background: rgba(109,78,240,0.08);
+  }
+
+  /* ---------- Card lead + note ---------- */
+  .card-lead {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 22px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .card-lead b { color: var(--text); font-weight: 600; }
+  .card-note {
+    font-size: 13px;
+    color: var(--faint);
+    margin-top: 14px;
+    line-height: 1.55;
+  }
+  .card-note code {
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 12.5px;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 1px 6px;
+  }
+  .card-note a { color: var(--violet); text-decoration: none; font-weight: 600; }
+  .card-note a:hover { text-decoration: underline; }
+
+  /* ---------- Deep dive toggle + panel ---------- */
+  .deep-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 22px;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    padding: 10px 16px;
+    cursor: pointer;
+    transition: background 0.4s var(--ease), border-color 0.4s var(--ease), transform 0.4s var(--ease);
+  }
+  .deep-toggle:hover { background: var(--surface-2); border-color: var(--border-hi); transform: translateY(-1px); }
+  .deep-toggle:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+  .deep-toggle .chev { font-size: 11px; transition: transform 0.5s var(--ease); }
+  .deep-toggle[aria-expanded="true"] .chev { transform: rotate(180deg); }
+
+  .deep-panel {
+    overflow: hidden;
+    max-height: 0;
+    opacity: 0;
+    transition: max-height 0.6s var(--ease), opacity 0.5s var(--ease), margin-top 0.5s var(--ease);
+  }
+  .deep-panel.open { opacity: 1; margin-top: 24px; }
+  .deep-inner {
+    border-top: 1px solid var(--border);
+    padding-top: 26px;
+    display: grid;
+    gap: 26px;
+  }
+  .deep-block h4 {
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--violet);
+    margin-bottom: 12px;
+  }
+  .deep-block > p { font-size: 14.5px; color: var(--muted); line-height: 1.7; }
+  .deep-block p b, .deep-list li b { color: var(--text); font-weight: 600; }
+
+  .deep-steps { list-style: none; display: grid; gap: 12px; counter-reset: step; }
+  .deep-steps li {
+    position: relative;
+    padding-left: 36px;
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .deep-steps li::before {
+    counter-increment: step;
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 1px;
+    width: 24px; height: 24px;
+    display: grid; place-items: center;
+    font-size: 12px; font-weight: 700;
+    color: #fff;
+    background: linear-gradient(100deg, #6d4ef0, #0c7068);
+    border-radius: 8px;
+  }
+  .deep-list { list-style: none; display: grid; gap: 9px; }
+  .deep-list li {
+    position: relative;
+    padding-left: 22px;
+    font-size: 14.5px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+  .deep-list li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 9px;
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    background: var(--accent-grad);
+  }
+
+  /* ---------- Plain-language flow strip ---------- */
+  .flow {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .flow li {
+    padding: 16px 15px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    border-radius: 13px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .flow .fn {
+    display: grid;
+    place-items: center;
+    width: 23px; height: 23px;
+    margin-bottom: 11px;
+    font-size: 11.5px; font-weight: 700;
+    color: #fff;
+    background: linear-gradient(100deg, #6d4ef0, #0c7068);
+    border-radius: 7px;
+  }
+  .flow li b { color: var(--text); font-weight: 600; }
+
+  /* ---------- Credentials modal ---------- */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 60;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 24px;
+    background: rgba(6,6,10,0.62);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+  }
+  .modal-overlay.show { display: flex; animation: fadeIn 0.3s var(--ease); }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  .modal-card {
+    width: 100%; max-width: 430px;
+    background: #0c0c11;
+    border: 1px solid rgba(139,124,246,0.42);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 34px 90px -22px rgba(109,78,240,0.55);
+    animation: popIn 0.4s var(--ease);
+  }
+  @keyframes popIn {
+    from { opacity: 0; transform: translateY(14px) scale(0.97); }
+    to   { opacity: 1; transform: none; }
+  }
+  .modal-card h3 { font-size: 19px; font-weight: 700; color: #fff; letter-spacing: -0.02em; margin-bottom: 9px; }
+  .modal-card .sub { font-size: 13.5px; color: #a1a1aa; margin-bottom: 22px; line-height: 1.55; }
+  .cred {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    padding: 13px 15px;
+    margin-bottom: 11px;
+  }
+  .cred-info { min-width: 0; flex: 1; }
+  .cred-k { font-size: 10.5px; color: #8a8a93; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; }
+  .cred-v {
+    display: inline-block;
+    margin-top: 5px;
+    font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+    font-size: 14.5px; color: #fff;
+    /* selectable + highlighted so any device can tap-hold to copy */
+    user-select: all; -webkit-user-select: all;
+    cursor: text;
+    background: rgba(139,124,246,0.18);
+    border: 1px solid rgba(139,124,246,0.3);
+    border-radius: 7px;
+    padding: 4px 9px;
+    word-break: break-all;
+  }
+  .cred-v::selection { background: #8b7cf6; color: #fff; }
+  .cred-tip {
+    font-size: 12px; color: #6b6b74; margin: 4px 2px 0;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .cred-copy {
+    flex-shrink: 0;
+    font-family: inherit; font-size: 12.5px; font-weight: 600;
+    color: #fff; background: rgba(139,124,246,0.16);
+    border: 1px solid rgba(139,124,246,0.4);
+    border-radius: 9px; padding: 9px 13px; cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+  }
+  .cred-copy:hover { background: rgba(139,124,246,0.28); }
+  .cred-copy:focus-visible { outline: 2px solid var(--teal-bright); outline-offset: 2px; }
+  .cred-copy.copied { background: rgba(14,148,136,0.22); border-color: rgba(45,212,191,0.5); color: #6ee7d4; }
+  .modal-actions { margin-top: 22px; display: grid; gap: 12px; }
+  .modal-open {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    font-family: inherit; font-size: 15px; font-weight: 600; color: #0c0c11;
+    background: linear-gradient(100deg, #ffffff, #e9e6ff);
+    border: none; border-radius: 12px; padding: 14px; cursor: pointer; text-decoration: none;
+    box-shadow: 0 10px 30px -10px rgba(109,78,240,0.6);
+    transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+  }
+  .modal-open:hover { transform: translateY(-2px); box-shadow: 0 16px 40px -10px rgba(109,78,240,0.85); }
+  .modal-cancel {
+    background: none; border: none; cursor: pointer;
+    font-family: inherit; font-size: 13px; color: #8a8a93;
+    text-decoration: underline; padding: 4px; justify-self: center;
+  }
+  .modal-cancel:hover { color: #c4c4cc; }
+
+  @media (max-width: 720px) {
+    .flow { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 440px) {
+    .flow { grid-template-columns: 1fr; }
+  }
+
+  /* ---------- CTA ---------- */
+  .cta {
+    margin: 96px 0 0;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 64px 32px 40px;
+    background:
+      radial-gradient(70% 120% at 50% 0%, rgba(139,124,246,0.14) 0%, transparent 60%),
+      var(--surface);
+    overflow: hidden;
+  }
+  .cta h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin-bottom: 18px;
+  }
+  .cta h2 .grad {
+    background: var(--accent-grad);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .cta p {
+    font-size: clamp(15.5px, 2vw, 18px);
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto;
+  }
+  .cta p.cta-reach {
+    display: inline-block;
+    font-size: clamp(15px, 2vw, 17px);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    max-width: none;
+    padding: 14px 26px;
+    border-radius: 100px;
+    border: 1px solid var(--border-hi);
+    background: var(--surface);
+    margin: 0 auto;
+  }
+
+  /* ---------- Footer ---------- */
+  footer {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 44px 28px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    color: var(--faint);
+    font-size: 13.5px;
+  }
+  footer .mark { font-weight: 700; color: var(--muted); letter-spacing: -0.01em; }
+
+  /* ---------- Reveal animation ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.85s var(--ease), transform 0.85s var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .pulse, .accent-line { animation: none; }
+    * { scroll-behavior: auto; }
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .props { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 720px) {
+    .wrap { padding: 0 22px; }
+    .topbar { padding: 22px; }
+    .topbar .status { display: none; }
+    .hero { padding: 54px 0 48px; }
+    .card { padding: 26px 22px; }
+    .card-foot { align-items: stretch; }
+    .card-link { justify-content: center; width: 100%; }
+    .row .k { width: 72px; }
+    .stat { min-width: 100%; }
+    .cta { padding: 48px 24px; }
+  }
+  @media (max-width: 440px) {
+    .props { grid-template-columns: 1fr; }
+    .card-top { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-layer"></div>
+
+<!-- Top bar -->
+<header class="topbar reveal">
+  <div class="mark"><span class="dot"></span>Jorge&nbsp;M.</div>
+  <div class="status"><b>3</b> products live in production · LATAM</div>
+</header>
+
+<div class="wrap">
+  <div class="accent-line reveal"></div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="eyebrow reveal"><span class="pulse"></span>AI Specialist · Building from LATAM, ready for US teams</span>
+
+    <h1 class="reveal">I build <span class="grad">production AI products</span><br/>— solo, end to end.</h1>
+
+    <p class="subtitle reveal">I don't build demos. I build products businesses run on.</p>
+
+    <p class="bio reveal">
+      I'm <b>Jorge M.</b>, an AI specialist who turns messy business problems into live,
+      revenue-ready products — scoped, built, deployed and maintained independently. The work below is
+      <b>live in production right now</b>, used by real businesses every day.
+    </p>
+
+    <div class="hero-cta reveal">
+      <a class="btn btn-primary" href="#work">See the work →</a>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="section" id="work">
+    <div class="section-head reveal">
+      <h2>Selected work</h2>
+      <span class="tag">all live</span>
+    </div>
+
+    <div class="cards">
+
+      <!-- Project 1 — JFlorIA -->
+      <article class="card reveal">
+        <div class="card-top">
+          <div class="card-id">
+            <div class="card-glyph">⚖️</div>
+            <div class="card-title">
+              <h3>JFlorIA</h3>
+              <span class="kind">Legal AI Assistant</span>
+            </div>
+          </div>
+          <div class="pill-group">
+            <span class="live-pill"><span class="ld"></span>Live</span>
+          </div>
+        </div>
+
+        <div class="card-rows">
+          <div class="row"><span class="k">Problem</span><span class="v">Employers in Ecuador needed instant labor-law answers without paying $400+ for a lawyer.</span></div>
+          <div class="row"><span class="k">Built</span><span class="v">An AI chat assistant grounded in official legal documents, with citation validation so it can't invent the law.</span></div>
+          <div class="row impact"><span class="k">Impact</span><span class="v">$0.003 per legal answer vs $400+ for a lawyer. Runs 24/7 and feeds the law firm's client pipeline automatically.</span></div>
+        </div>
+
+        <div class="card-foot">
+          <div class="stack">
+            <span class="chip">Claude</span>
+            <span class="chip">Voyage AI</span>
+            <span class="chip">Next.js</span>
+            <span class="chip">Supabase</span>
+            <span class="chip">Vercel</span>
+          </div>
+          <a class="card-link" href="https://jflor-ia-project.vercel.app" target="_blank" rel="noopener">Visit live <span class="arrow">↗</span></a>
+        </div>
+
+        <button class="deep-toggle" aria-expanded="false" aria-controls="deep-jflor">
+          <span class="lbl">Deep dive</span><span class="chev">↓</span>
+        </button>
+        <div class="deep-panel" id="deep-jflor">
+          <div class="deep-inner">
+            <ul class="deep-list">
+              <li>Employers in Ecuador pay <b>$400+ per lawyer consultation</b> — this answers the same questions instantly, 24/7, at $0.003 each.</li>
+              <li><b>Grounded in official legal documents</b> — Labor Code 2025, the Constitution, Social Security law.</li>
+              <li><b>Citation validation prevents hallucination</b> — every legal article cited is verified against the real corpus before the answer is shown.</li>
+              <li><b>Refuses off-topic questions</b> — stays strictly within Ecuadorian labor law, nothing else.</li>
+              <li><b>Lead-generation machine</b> — every conversation captures contact info for the law firm's pipeline.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 2 — Canal IQ -->
+      <article class="card reveal">
+        <div class="card-top">
+          <div class="card-id">
+            <div class="card-glyph">📲</div>
+            <div class="card-title">
+              <h3>Canal IQ</h3>
+              <span class="kind">Channel Intelligence Platform</span>
+            </div>
+          </div>
+          <div class="pill-group">
+            <span class="live-pill"><span class="ld"></span>Live</span>
+            <span class="demo-badge">DEMO</span>
+          </div>
+        </div>
+
+        <p class="card-lead">Manufacturers in Ecuador sell through distributors and have <b>zero visibility into who actually buys their product</b> at the retail level — which stores, how much, how often. Canal IQ fixes that: small retailers photograph their purchase invoices and send them on WhatsApp, the AI reads each one, validates it against <b>9 fraud rules</b>, and credits loyalty rewards automatically — so the manufacturer finally sees their real customers on a live dashboard.</p>
+
+        <ol class="flow">
+          <li><span class="fn">1</span> Retailer buys products from their distributor</li>
+          <li><span class="fn">2</span> They photograph the invoice and send it on WhatsApp</li>
+          <li><span class="fn">3</span> AI reads it, validates it, and detects fraud automatically</li>
+          <li><span class="fn">4</span> Loyalty reward is credited — the manufacturer sees it live on the dashboard</li>
+        </ol>
+
+        <div class="card-rows">
+          <div class="row impact"><span class="k">Impact</span><span class="v">13 retailers onboarded, 9 fraud rules running in real time, first paying manufacturer live — multi-tenant and ready to scale.</span></div>
+        </div>
+
+        <div class="card-foot">
+          <div class="stack">
+            <span class="chip">Claude</span>
+            <span class="chip">Python · FastAPI</span>
+            <span class="chip">React</span>
+            <span class="chip">Supabase</span>
+            <span class="chip">WhatsApp API</span>
+            <span class="chip">Mapbox</span>
+          </div>
+          <button class="card-link" id="canal-dash-btn" type="button">View live dashboard <span class="arrow">↗</span></button>
+        </div>
+
+        <button class="deep-toggle" aria-expanded="false" aria-controls="deep-canal">
+          <span class="lbl">Deep dive</span><span class="chev">↓</span>
+        </button>
+        <div class="deep-panel" id="deep-canal">
+          <div class="deep-inner">
+            <ul class="deep-list">
+              <li>Manufacturers are <b>blind to their real customers</b> — they sell to distributors and lose track.</li>
+              <li>Retailers use the <b>WhatsApp they already have</b> — zero training, zero app download required.</li>
+              <li><b>9 automated fraud rules</b> catch duplicates, fake invoices, and mismatched tax IDs in real time.</li>
+              <li><b>Live government integration</b> — auto-fills the retailer's official business name from Ecuador's SRI tax authority.</li>
+              <li><b>Multi-tenant by design</b> — a second manufacturer can be onboarded with no new code.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <!-- Project 3 — Competitive Pulse -->
+      <article class="card reveal">
+        <div class="card-top">
+          <div class="card-id">
+            <div class="card-glyph">🛰️</div>
+            <div class="card-title">
+              <h3>Competitive Pulse</h3>
+              <span class="kind">Autonomous Market-Intel Agent</span>
+            </div>
+          </div>
+          <div class="pill-group">
+            <span class="live-pill"><span class="ld"></span>Live</span>
+          </div>
+        </div>
+
+        <div class="card-rows">
+          <div class="row"><span class="k">Problem</span><span class="v">An electric truck company needed monthly competitive intelligence on a rival — but manual research was slow, inconsistent, and nobody's job.</span></div>
+          <div class="row"><span class="k">Built</span><span class="v">An autonomous agent that scrapes a competitor's public vehicle listing website weekly, captures inventory levels, pricing, and location data automatically, analyzes changes with AI, and emails a branded executive memo to leadership on the 1st of every month — zero human involvement.</span></div>
+          <div class="row impact"><span class="k">Impact</span><span class="v">Caught a competitor pulling 41% of their inventory and consolidating from 12 locations to 1 — delivered to the CEO's inbox automatically, every month, at near-zero cost.</span></div>
+        </div>
+
+        <div class="card-foot">
+          <div class="stack">
+            <span class="chip">Claude</span>
+            <span class="chip">Python</span>
+            <span class="chip">BeautifulSoup</span>
+            <span class="chip">GitHub Actions</span>
+            <span class="chip">Resend</span>
+          </div>
+          <a class="card-link" href="https://drive.google.com/file/d/1Pp6RxiKJ0qB5NQ6_vZSABMiZaOSPfTp-/view?usp=sharing" target="_blank" rel="noopener">View sample report <span class="arrow">↗</span></a>
+        </div>
+
+        <button class="deep-toggle" aria-expanded="false" aria-controls="deep-pulse">
+          <span class="lbl">Deep dive</span><span class="chev">↓</span>
+        </button>
+        <div class="deep-panel" id="deep-pulse">
+          <div class="deep-inner">
+            <ul class="deep-list">
+              <li><b>Scrapes the competitor's full public inventory weekly</b> — model, VIN, units, location, price.</li>
+              <li><b>AI compares this month vs. last</b> and writes a structured executive memo automatically.</li>
+              <li>Caught the competitor <b>pulling 41% of inventory</b> and consolidating from 12 locations to 1.</li>
+              <li>Mandatory <b>"What We Can't Confirm" section</b> — flags its own blind spots instead of guessing.</li>
+              <li><b>Lands in leadership's inbox the 1st of every month</b> — zero human involvement required.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta reveal" id="contact">
+    <h2>Your next <span class="grad">AI Specialist</span> is already shipping.</h2>
+    <p>I build, deploy and maintain production AI independently — fast, business-first, and without hand-holding. Based in Ecuador, ready for a US team starting now.</p>
+  </section>
+
+</div>
+
+<!-- Canal IQ credentials modal -->
+<div class="modal-overlay" id="cred-modal" role="dialog" aria-modal="true" aria-labelledby="cred-title">
+  <div class="modal-card">
+    <h3 id="cred-title">⚠️ Copy these credentials first</h3>
+    <p class="sub">Use the demo login below to explore it.</p>
+
+    <div class="cred">
+      <div class="cred-info">
+        <div class="cred-k">Email</div>
+        <div class="cred-v">dajahu@canaliq.com</div>
+      </div>
+      <button class="cred-copy" data-copy="dajahu@canaliq.com" type="button">Copy email</button>
+    </div>
+    <div class="cred">
+      <div class="cred-info">
+        <div class="cred-k">Password</div>
+        <div class="cred-v">canaliq26</div>
+      </div>
+      <button class="cred-copy" data-copy="canaliq26" type="button">Copy password</button>
+    </div>
+
+    <p class="cred-tip">💡 Tip: tap and hold to copy on mobile, or use the buttons above.</p>
+
+    <div class="modal-actions">
+      <button class="modal-open" id="cred-open" type="button">Open dashboard ↗</button>
+      <button class="modal-cancel" id="cred-cancel" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<footer class="reveal">
+  <span class="mark">Jorge M. · AI Specialist · Ecuador · 2026</span>
+  <span>Built independently, end to end</span>
+</footer>
+
+<script>
+  // Staggered fade-in on load + on scroll
+  (function () {
+    var reveals = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+
+    // initial stagger for above-the-fold elements
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    reveals.forEach(function (el, i) {
+      // small stagger based on document order within the first screenful
+      el.style.transitionDelay = Math.min(i * 60, 480) + 'ms';
+      io.observe(el);
+    });
+  })();
+
+  // Expandable panels (deep dives + sample report)
+  (function () {
+    document.querySelectorAll('.deep-toggle').forEach(function (btn) {
+      var panel = document.getElementById(btn.getAttribute('aria-controls'));
+      var label = btn.querySelector('.lbl');
+      var original = label ? label.textContent : '';
+      if (!panel) return;
+
+      btn.addEventListener('click', function () {
+        var isOpen = btn.getAttribute('aria-expanded') === 'true';
+
+        if (isOpen) {
+          // collapse: lock current height, then animate to 0
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+          requestAnimationFrame(function () { panel.style.maxHeight = '0px'; });
+          panel.classList.remove('open');
+          btn.setAttribute('aria-expanded', 'false');
+          if (label) label.textContent = original;
+        } else {
+          panel.classList.add('open');
+          panel.style.maxHeight = panel.scrollHeight + 'px';
+          btn.setAttribute('aria-expanded', 'true');
+          if (label) label.textContent = 'Close';
+          // release the lock once expanded so content can reflow freely
+          panel.addEventListener('transitionend', function te(e) {
+            if (e.propertyName === 'max-height' && btn.getAttribute('aria-expanded') === 'true') {
+              panel.style.maxHeight = 'none';
+            }
+            panel.removeEventListener('transitionend', te);
+          });
+        }
+      });
+    });
+  })();
+
+  // Canal IQ credentials modal
+  (function () {
+    var overlay = document.getElementById('cred-modal');
+    var trigger = document.getElementById('canal-dash-btn');
+    var cancel  = document.getElementById('cred-cancel');
+    var openBtn = document.getElementById('cred-open');
+    var DASH = 'https://canal-iq.vercel.app';
+    if (!overlay || !trigger) return;
+
+    function open()  { overlay.classList.add('show'); document.body.style.overflow = 'hidden'; }
+    function close() { overlay.classList.remove('show'); document.body.style.overflow = ''; }
+
+    trigger.addEventListener('click', open);
+    if (cancel) cancel.addEventListener('click', close);
+    overlay.addEventListener('click', function (e) { if (e.target === overlay) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+    if (openBtn) openBtn.addEventListener('click', function () {
+      window.open(DASH, '_blank', 'noopener');
+      close();
+    });
+
+    document.querySelectorAll('.cred-copy').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var text = b.getAttribute('data-copy');
+        var done = function () {
+          var prev = b.textContent;
+          b.textContent = 'Copied ✓';
+          b.classList.add('copied');
+          setTimeout(function () { b.textContent = prev; b.classList.remove('copied'); }, 1600);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {});
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (e) {}
+          document.body.removeChild(ta);
+        }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>

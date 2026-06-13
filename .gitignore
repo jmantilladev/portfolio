@@ -1,0 +1,17 @@
+# dependencies & build tooling
+node_modules/
+package.json
+package-lock.json
+
+# local dev / screenshot helpers
+shot.mjs
+temporary screenshots/
+
+# internal notes & source assets (not for public repo)
+PORTFOLIO_CONTEXT.md
+*.pdf
+
+# editor / tooling
+.claude/
+.vercel/
+.DS_Store
